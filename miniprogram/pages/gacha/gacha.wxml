@@ -1,0 +1,87 @@
+<view class="page-wrap">
+
+  <!-- ── Stats bar ─────────────────────────────────────────────── -->
+  <view class="stats-bar">
+    <view class="stat-pod">
+      <text class="stat-label">🎟️ 点卡</text>
+      <text class="stat-value c-cards">{{scoreCards}}</text>
+    </view>
+    <view class="stat-pod">
+      <text class="stat-label">🔮 余球</text>
+      <text class="stat-value c-marbles">{{marbles}}</text>
+    </view>
+  </view>
+
+  <!-- ── Incubator slots ───────────────────────────────────────── -->
+  <view class="section-title">🔬 孵化室</view>
+  <view class="incubator-row">
+    <view class="egg-slot" wx:for="{{eggs}}" wx:key="id">
+      <text class="egg-type-emoji">{{eggInfo[item.eggType].emoji}}</text>
+      <text class="egg-type-label">{{eggInfo[item.eggType].label}}</text>
+
+      <block wx:if="{{item.status === 'hatching'}}">
+        <view class="hatch-bar-wrap">
+          <view class="hatch-bar-fill" style="width: {{item.progress}}%"></view>
+        </view>
+        <text class="hatch-time">⏱ {{item.timeLeft}}s</text>
+      </block>
+
+      <block wx:elif="{{item.status === 'ready'}}">
+        <text class="hatch-ready">✨ 孵化完成！</text>
+        <button class="claim-btn" catchtap="onClaimEgg" data-id="{{item.id}}">🐣 破壳！</button>
+      </block>
+    </view>
+
+    <!-- Empty slots -->
+    <view class="egg-slot egg-slot-empty" wx:for="{{maxSlots - eggs.length}}" wx:key="index">
+      <text class="empty-slot-icon">🪺</text>
+      <text class="empty-slot-text">空槽</text>
+    </view>
+  </view>
+
+  <!-- ── Buy eggs ──────────────────────────────────────────────── -->
+  <view class="section-title">🛒 购买蛋卵</view>
+  <view class="buy-row">
+    <view class="buy-card" wx:for="{{eggCosts}}" wx:key="type">
+      <text class="buy-emoji">{{item.emoji}}</text>
+      <text class="buy-label">{{item.label}}</text>
+      <text class="buy-time">⏱ {{item.time}}s</text>
+      <button class="buy-btn" catchtap="onBuyEgg" data-type="{{item.type}}">
+        🎟️ {{item.cost}} 点卡
+      </button>
+    </view>
+  </view>
+
+  <!-- ── Probability panel ─────────────────────────────────────── -->
+  <view class="odds-header" catchtap="onToggleOdds">
+    <text class="odds-title">📊 概率公示</text>
+    <text class="odds-toggle">{{showOdds ? '▲ 收起' : '▼ 展开'}}</text>
+  </view>
+  <view wx:if="{{showOdds}}" class="odds-panel">
+    <view class="odds-row">
+      <text class="odds-egg">🥚 普通蛋</text>
+      <text class="odds-rates">N 70%  R 25%  SR 5%  SSR 0%</text>
+    </view>
+    <view class="odds-row">
+      <text class="odds-egg">🌈 炫彩蛋</text>
+      <text class="odds-rates">N 20%  R 40%  SR 40%  SSR 0%</text>
+    </view>
+    <view class="odds-row">
+      <text class="odds-egg">✨ 霓虹蛋</text>
+      <text class="odds-rates">N 0%  R 40%  SR 45%  SSR 15%</text>
+    </view>
+  </view>
+
+  <!-- ── Hatch result overlay ──────────────────────────────────── -->
+  <view wx:if="{{hatchResult}}" class="result-overlay" catchtap="onCloseResult">
+    <view class="result-card" catchtap="">
+      <text class="result-title">🎉 宠物破壳而出！</text>
+      <text class="result-emoji">{{hatchResult.emoji}}</text>
+      <text class="result-name">{{hatchResult.name}}</text>
+      <text class="result-rarity rarity-{{hatchResult.rarity}}">{{hatchResult.rarityLabel}} · {{hatchResult.rarity}}</text>
+      <text class="result-stats">STR {{hatchResult.str}}  AGI {{hatchResult.agi}}  INT {{hatchResult.int}}</text>
+      <button class="result-close" catchtap="onCloseResult">收下 →</button>
+    </view>
+  </view>
+
+</view>

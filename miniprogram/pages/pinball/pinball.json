@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "modal": "/components/modal/modal",
+    "achievement-toast": "/components/achievement-toast/achievement-toast"
+  }
+}

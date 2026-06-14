@@ -1,0 +1,67 @@
+<view class="page-wrap">
+
+  <!-- ── Stats bar ─────────────────────────────────────────────── -->
+  <view class="stats-bar">
+    <view class="stat-pod">
+      <text class="stat-label">🎟️ 点卡</text>
+      <text class="stat-value c-cards">{{scoreCards}}</text>
+    </view>
+    <view class="stat-pod">
+      <text class="stat-label">✨ 魅力</text>
+      <text class="stat-value c-charm">{{activePetCharm}}</text>
+    </view>
+    <view class="stat-pod">
+      <text class="stat-label">🐾 当前宠物</text>
+      <text class="stat-value c-dark">{{activePetName}}</text>
+    </view>
+  </view>
+
+  <!-- ── Category tabs ─────────────────────────────────────────── -->
+  <scroll-view scroll-x class="cat-scroll">
+    <view class="cat-inner">
+      <view
+        wx:for="{{categoryTabs}}"
+        wx:key="key"
+        class="cat-tab {{item.key === dresserCategory ? 'cat-tab-active' : ''}}"
+        catchtap="onSelectCategory"
+        data-cat="{{item.key}}"
+      >{{item.label}}</view>
+    </view>
+  </scroll-view>
+
+  <!-- ── Cosmetic item list ─────────────────────────────────────── -->
+  <view class="cosmetic-list">
+    <view class="cosmetic-item" wx:for="{{cosmeticList}}" wx:key="id">
+      <text class="item-emoji">{{item.emoji}}</text>
+      <view class="item-info">
+        <text class="item-name">{{item.name}}</text>
+        <text class="item-charm">✨ 魅力 +{{item.charmBonus}}</text>
+      </view>
+      <view class="item-action">
+        <block wx:if="{{item.owned}}">
+          <block wx:if="{{item.equipped}}">
+            <button class="btn-unequip" catchtap="onUnequipCosmetic" data-category="{{item.category}}">脱下</button>
+          </block>
+          <block wx:else>
+            <button class="btn-equip" catchtap="onEquipCosmetic" data-id="{{item.id}}" data-category="{{item.category}}">穿戴</button>
+          </block>
+        </block>
+        <block wx:else>
+          <button class="btn-buy" catchtap="onBuyCosmetic" data-id="{{item.id}}" data-price="{{item.price}}">🎟️ {{item.price}}</button>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <!-- ── Consumables shop ───────────────────────────────────────── -->
+  <view class="shop-title">🛒 杂货铺</view>
+  <view class="shop-grid">
+    <view class="shop-item" wx:for="{{consumableList}}" wx:key="key">
+      <text class="shop-emoji">{{item.emoji}}</text>
+      <text class="shop-name">{{item.name}}</text>
+      <text class="shop-stock">库存 {{backpack[item.key] || 0}}</text>
+      <button class="shop-btn" catchtap="onBuyConsumable" data-key="{{item.key}}">🎟️ {{item.price}}</button>
+    </view>
+  </view>
+
+</view>

@@ -1,0 +1,178 @@
+<view class="page-wrap">
+
+  <!-- ── Achievement toast (slides from top) ──────────────────── -->
+  <achievement-toast id="ach-toast" />
+
+  <!-- ── Toolbar: sound / help / stats ────────────────────────── -->
+  <view class="toolbar">
+    <view class="tool-btn" catchtap="onToggleSound">
+      <text>{{soundEnabled ? '🔊' : '🔇'}}</text>
+    </view>
+    <view class="tool-btn" catchtap="onShowHelp">
+      <text>❓</text>
+    </view>
+    <view class="tool-btn" catchtap="onShowStats">
+      <text>📊</text>
+    </view>
+  </view>
+
+  <!-- ── Canvas playfield ─────────────────────────────────────── -->
+  <canvas
+    type="2d"
+    id="pinball"
+    class="game-canvas"
+    style="height: {{canvasH}}px;"
+    catchtouchstart="onTouchStart"
+    catchtouchmove="onTouchMove"
+    catchtouchend="onTouchEnd"
+  />
+
+  <!-- ── Score / ball / card strip ───────────────────────────── -->
+  <view class="info-bar">
+    <view class="info-pod">
+      <text class="pod-label">🔮 余球</text>
+      <text class="pod-value marbles">{{marbles}}</text>
+    </view>
+    <view class="info-pod">
+      <text class="pod-label">🏆 得分</text>
+      <text class="pod-value score">{{sessionScore}}</text>
+    </view>
+    <view class="info-pod">
+      <text class="pod-label">🎟️ 点卡</text>
+      <text class="pod-value cards">{{scoreCards}}</text>
+    </view>
+  </view>
+
+  <!-- ── Bet controls ─────────────────────────────────────────── -->
+  <view class="bet-bar">
+    <button class="btn-round" catchtap="onMinusBet">－</button>
+    <view class="bet-center">
+      <text class="bet-label">下注弹珠</text>
+      <text class="bet-value">{{displayBet}}</text>
+    </view>
+    <button class="btn-round" catchtap="onPlusBet">＋</button>
+    <button class="btn-allin" catchtap="onAllIn">梭哈</button>
+  </view>
+
+  <!-- ── Action row ───────────────────────────────────────────── -->
+  <view class="action-bar">
+    <button
+      class="btn-start {{displayHasStarted ? 'btn-started' : ''}}"
+      disabled="{{displayHasStarted || isPlayingUI}}"
+      catchtap="onStartGame"
+    >
+      <text wx:if="{{!displayHasStarted}}">🎰 开始游戏</text>
+      <text wx:else>已抽 {{displayMultiplierMode}}倍 · 拉下右侧拉杆！</text>
+    </button>
+    <button
+      wx:if="{{displayHasStarted && !isPlayingUI}}"
+      class="btn-extra"
+      catchtap="onPlusBetExtra"
+    >追加 +10</button>
+  </view>
+
+  <!-- ── Utility row: supply / exchange ───────────────────────────── -->
+  <view class="utility-bar">
+    <button
+      wx:if="{{marbles < 10 && !isPlayingUI}}"
+      class="btn-supply"
+      catchtap="onReplenish"
+    >🎁 补给 +150</button>
+    <button
+      wx:if="{{marbles >= 35 && !isPlayingUI && !displayHasStarted}}"
+      class="btn-exchange"
+      catchtap="onExchangeMarbles"
+    >🎟️ 兑卡 (35→1)</button>
+  </view>
+
+  <!-- ── Hint text ─────────────────────────────────────────────── -->
+  <view class="hint-bar">
+    <text class="hint-text">{{hint}}</text>
+  </view>
+
+  <!-- ── Result toast ──────────────────────────────────────────── -->
+  <view wx:if="{{recentResult}}" class="result-toast {{recentResult.won ? 'toast-win' : 'toast-lose'}}">
+    <text wx:if="{{recentResult.won}}">✨ 命中！+{{recentResult.coins}} 弹珠（{{recentResult.multiplier}}x）</text>
+    <text wx:else>💔 未亮灯，继续加油！</text>
+  </view>
+
+  <!-- ── Safe area bottom spacer ───────────────────────────────── -->
+  <view class="safe-bottom" />
+
+  <!-- ── Disclaimer ───────────────────────────────────────────── -->
+  <view class="disclaimer">
+    <text class="disclaimer-text">休闲娱乐，不涉及真实货币交易</text>
+  </view>
+
+  <!-- ── Help modal ────────────────────────────────────────────── -->
+  <modal title="📖 玩法说明" visible="{{showHelp}}" bind:close="onCloseHelp">
+    <view class="help-body">
+      <view class="help-section">
+        <text class="help-h">游戏流程</text>
+        <text class="help-p">① 设置投注弹珠（最少 5 颗）→ 点击【开始游戏】</text>
+        <text class="help-p">② 系统抽取倍率 2x / 4x / 6x / 8x / 10x 并点亮底部槽位</text>
+        <text class="help-p">③ 向下拖拽右侧拉杆蓄力，松开发射弹珠</text>
+        <text class="help-p">④ 弹珠落入亮灯槽位即赢得 投注 × 倍率 奖励！</text>
+      </view>
+      <view class="help-section">
+        <text class="help-h">倍率与亮灯槽位</text>
+        <text class="help-p">2x  → 中间 4 个槽（最容易）</text>
+        <text class="help-p">4x  → 3 个槽（中等难度）</text>
+        <text class="help-p">6x  → 左右各 1 个槽</text>
+        <text class="help-p">8x  → 靠边各 1 个槽</text>
+        <text class="help-p">10x → 两端各 1 个槽（最难）</text>
+      </view>
+      <view class="help-section">
+        <text class="help-h">积分卡</text>
+        <text class="help-p">每赢得 15 分奖励 1 张积分卡，用于宠物养成消费。</text>
+        <text class="help-p">35 颗弹珠可兑换 1 张积分卡。</text>
+      </view>
+      <view class="help-section">
+        <text class="help-h">低余额补给</text>
+        <text class="help-p">弹珠低于 10 颗时可免费领取 150 颗补给。</text>
+      </view>
+    </view>
+  </modal>
+
+  <!-- ── Stats modal ───────────────────────────────────────────── -->
+  <modal title="📊 战绩统计" visible="{{showStats}}" bind:close="onCloseStats">
+    <view class="stats-body">
+      <view class="stats-grid">
+        <view class="stat-cell">
+          <text class="stat-v">{{stats.totalSpins || 0}}</text>
+          <text class="stat-l">累计局数</text>
+        </view>
+        <view class="stat-cell">
+          <text class="stat-v">{{stats.bumperHits || 0}}</text>
+          <text class="stat-l">Bumper 碰撞</text>
+        </view>
+        <view class="stat-cell">
+          <text class="stat-v">{{stats.maxCoinsWon || 0}}</text>
+          <text class="stat-l">单笔最高</text>
+        </view>
+        <view class="stat-cell">
+          <text class="stat-v">{{stats.maxMultiplierHit || 0}}x</text>
+          <text class="stat-l">最高倍率</text>
+        </view>
+      </view>
+
+      <view class="ach-section">
+        <text class="ach-title">🏆 成就徽章</text>
+        <view class="ach-list">
+          <view
+            wx:for="{{achievements}}"
+            wx:key="id"
+            class="ach-item {{item.unlocked ? 'ach-unlocked' : 'ach-locked'}}"
+          >
+            <text class="ach-icon">{{item.unlocked ? '🏆' : '🔒'}}</text>
+            <view class="ach-info">
+              <text class="ach-name">{{item.title}}</text>
+              <text class="ach-desc">{{item.desc}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </modal>
+
+</view>

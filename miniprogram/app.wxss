@@ -1,0 +1,42 @@
+page {
+  background-color: #1a0a2e;
+  color: #f0e6ff;
+  font-family: -apple-system, 'PingFang SC', sans-serif;
+  box-sizing: border-box;
+}
+
+.flex-row { display: flex; flex-direction: row; }
+.flex-col { display: flex; flex-direction: column; }
+.flex-center { justify-content: center; align-items: center; }
+.text-center { text-align: center; }
+
+.color-pink { color: #ff4d80; }
+.color-gold { color: #ffd700; }
+.color-cyan { color: #00fada; }
+.color-muted { color: #888; }
+
+.card {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ff4d80, #c2185b);
+  color: #fff;
+  border: none;
+  border-radius: 12rpx;
+  padding: 20rpx 40rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f0e6ff;
+  border: 1rpx solid rgba(255, 255, 255, 0.2);
+  border-radius: 12rpx;
+  padding: 16rpx 32rpx;
+  font-size: 26rpx;
+}

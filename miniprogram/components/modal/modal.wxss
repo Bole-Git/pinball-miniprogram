@@ -1,0 +1,56 @@
+.mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 10, 46, 0.72);
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  width: 680rpx;
+  max-height: 80vh;
+  background: #fdf9f4;
+  border-radius: 32rpx;
+  border: 4rpx solid #54402e;
+  box-shadow: 0 12rpx 0 #54402e;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 32rpx 20rpx;
+  border-bottom: 3rpx solid #eddcc9;
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: 34rpx;
+  font-weight: 900;
+  color: #54402e;
+}
+
+.close-btn {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background: #da7757;
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.body {
+  padding: 24rpx 32rpx;
+  flex: 1;
+  max-height: 60vh;
+}

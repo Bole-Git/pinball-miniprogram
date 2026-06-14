@@ -1,0 +1,292 @@
+.page-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background: #f4ebe1;
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── Canvas ───────────────────────────────────────────────────── */
+.game-canvas {
+  display: block;
+  width: 100%;
+}
+
+/* ── Info bar ────────────────────────────────────────────────── */
+.info-bar {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 12rpx 16rpx;
+  background: #faf6f0;
+  border-bottom: 3rpx solid #54402e;
+}
+
+.info-pod {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.pod-label {
+  font-size: 20rpx;
+  color: #8a6e55;
+  font-weight: 700;
+}
+
+.pod-value {
+  font-size: 36rpx;
+  font-weight: 900;
+  font-family: monospace;
+  letter-spacing: 2rpx;
+}
+
+.pod-value.marbles { color: #9e5c43; }
+.pod-value.score   { color: #bf4324; }
+.pod-value.cards   { color: #3c765c; }
+
+/* ── Bet bar ─────────────────────────────────────────────────── */
+.bet-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 20rpx;
+  gap: 16rpx;
+  background: #fdf9f4;
+  border-bottom: 2rpx solid #eddcc9;
+}
+
+.btn-round {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: #da7757;
+  color: #ffffff;
+  font-size: 36rpx;
+  font-weight: 900;
+  line-height: 72rpx;
+  text-align: center;
+  padding: 0;
+  border: 3rpx solid #54402e;
+  flex-shrink: 0;
+}
+
+.bet-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bet-label {
+  font-size: 20rpx;
+  color: #8a6e55;
+  font-weight: 600;
+}
+
+.bet-value {
+  font-size: 48rpx;
+  font-weight: 900;
+  color: #54402e;
+  font-family: monospace;
+}
+
+.btn-allin {
+  background: #f5c35b;
+  color: #54402e;
+  font-size: 24rpx;
+  font-weight: 800;
+  border-radius: 20rpx;
+  border: 3rpx solid #54402e;
+  padding: 10rpx 28rpx;
+  flex-shrink: 0;
+}
+
+/* ── Action bar ──────────────────────────────────────────────── */
+.action-bar {
+  display: flex;
+  gap: 16rpx;
+  padding: 12rpx 20rpx;
+  background: #fdf9f4;
+}
+
+.btn-start {
+  flex: 1;
+  background: #94ba7e;
+  color: #54402e;
+  font-size: 28rpx;
+  font-weight: 800;
+  border-radius: 20rpx;
+  border: 3rpx solid #54402e;
+  padding: 18rpx 12rpx;
+  text-align: center;
+}
+
+.btn-start.btn-started {
+  background: #e3b185;
+  font-size: 24rpx;
+}
+
+.btn-start[disabled] {
+  opacity: 0.65;
+}
+
+.btn-extra {
+  background: #da7757;
+  color: #ffffff;
+  font-size: 24rpx;
+  font-weight: 800;
+  border-radius: 20rpx;
+  border: 3rpx solid #54402e;
+  padding: 18rpx 28rpx;
+  flex-shrink: 0;
+}
+
+/* ── Hint ────────────────────────────────────────────────────── */
+.hint-bar {
+  padding: 8rpx 24rpx 12rpx;
+  text-align: center;
+}
+
+.hint-text {
+  font-size: 22rpx;
+  color: #8a6e55;
+  font-weight: 600;
+}
+
+/* ── Result toast ────────────────────────────────────────────── */
+.result-toast {
+  position: fixed;
+  bottom: 120rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 20rpx 48rpx;
+  border-radius: 32rpx;
+  font-size: 30rpx;
+  font-weight: 800;
+  white-space: nowrap;
+  z-index: 200;
+  border: 3rpx solid #54402e;
+  box-shadow: 0 6rpx 0 #54402e;
+}
+
+.toast-win  { background: #ffd700; color: #54402e; }
+.toast-lose { background: #ff4d80; color: #ffffff; }
+
+/* ── Safe area ───────────────────────────────────────────────── */
+.safe-bottom {
+  height: env(safe-area-inset-bottom);
+  height: constant(safe-area-inset-bottom);
+}
+
+/* ── Toolbar ─────────────────────────────────────────────────── */
+.toolbar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  padding: 12rpx 10rpx;
+  z-index: 100;
+}
+
+.tool-btn {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 16rpx;
+  background: rgba(253, 249, 244, 0.88);
+  border: 2rpx solid #eddcc9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34rpx;
+}
+
+/* ── Help modal content ──────────────────────────────────────── */
+.help-body { display: flex; flex-direction: column; gap: 28rpx; }
+.help-section { display: flex; flex-direction: column; gap: 8rpx; }
+.help-h { font-size: 26rpx; font-weight: 900; color: #54402e; margin-bottom: 4rpx; }
+.help-p { font-size: 24rpx; color: #7a5c42; line-height: 1.6; }
+
+/* ── Stats modal content ─────────────────────────────────────── */
+.stats-body { display: flex; flex-direction: column; gap: 32rpx; }
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20rpx; }
+.stat-cell {
+  background: #faf0e4;
+  border-radius: 20rpx;
+  border: 2rpx solid #eddcc9;
+  padding: 20rpx 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+}
+.stat-v { font-size: 44rpx; font-weight: 900; color: #da7757; font-family: monospace; }
+.stat-l { font-size: 20rpx; color: #8a6e55; font-weight: 600; }
+
+/* ── Achievement list ────────────────────────────────────────── */
+.ach-section { display: flex; flex-direction: column; gap: 16rpx; }
+.ach-title { font-size: 28rpx; font-weight: 900; color: #54402e; }
+.ach-list { display: flex; flex-direction: column; gap: 12rpx; }
+.ach-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 16rpx;
+  border: 2rpx solid #eddcc9;
+}
+.ach-unlocked { background: #fffbe8; border-color: #f5c35b; }
+.ach-locked { background: #f4ebe1; opacity: 0.55; }
+.ach-icon { font-size: 40rpx; flex-shrink: 0; }
+.ach-info { display: flex; flex-direction: column; gap: 4rpx; }
+.ach-name { font-size: 26rpx; font-weight: 800; color: #54402e; }
+.ach-desc { font-size: 20rpx; color: #8a6e55; }
+
+/* ── Utility row (supply / exchange) ──────────────────────── */
+.utility-bar {
+  display: flex;
+  gap: 16rpx;
+  padding: 8rpx 20rpx;
+  min-height: 0;
+}
+
+.btn-supply {
+  flex: 1;
+  background: #00c896;
+  color: #ffffff;
+  font-size: 26rpx;
+  font-weight: 800;
+  border-radius: 20rpx;
+  border: 3rpx solid #007a5a;
+  padding: 14rpx 20rpx;
+  text-align: center;
+}
+
+.btn-exchange {
+  flex: 1;
+  background: #3c765c;
+  color: #ffffff;
+  font-size: 26rpx;
+  font-weight: 800;
+  border-radius: 20rpx;
+  border: 3rpx solid #1e3d2e;
+  padding: 14rpx 20rpx;
+  text-align: center;
+}
+
+/* ── Disclaimer ──────────────────────────────────────────── */
+.disclaimer {
+  padding: 12rpx 24rpx 16rpx;
+  text-align: center;
+}
+
+.disclaimer-text {
+  font-size: 18rpx;
+  color: #b0a090;
+  letter-spacing: 1rpx;
+}

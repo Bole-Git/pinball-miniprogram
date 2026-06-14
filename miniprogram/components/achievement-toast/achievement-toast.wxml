@@ -1,0 +1,8 @@
+<view class="toast-wrap {{visible ? 'toast-in' : 'toast-out'}}">
+  <text class="icon">🏆</text>
+  <view class="text-col">
+    <text class="label">成就解锁！</text>
+    <text class="name">{{title}}</text>
+    <text class="desc">{{desc}}</text>
+  </view>
+</view>

@@ -1,0 +1,83 @@
+.page-wrap {
+  display: flex;
+  flex-direction: column;
+  background: #faf3e8;
+  min-height: 100vh;
+}
+.stats-bar {
+  display: flex; justify-content: space-around;
+  padding: 12rpx 16rpx; background: #fdf9f4;
+  border-bottom: 3rpx solid #54402e;
+}
+.stat-pod   { display: flex; flex-direction: column; align-items: center; flex: 1; }
+.stat-label { font-size: 20rpx; color: #8a6e55; font-weight: 700; }
+.stat-value { font-size: 32rpx; font-weight: 900; font-family: monospace; }
+.c-cards    { color: #3c765c; }
+.c-marbles  { color: #9e5c43; }
+.section-title { font-size: 28rpx; font-weight: 800; color: #54402e; padding: 20rpx 24rpx 10rpx; }
+.incubator-row { display: flex; padding: 0 16rpx 20rpx; gap: 12rpx; }
+.egg-slot {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  background: #fdf9f4; border: 3rpx solid #eddcc9; border-radius: 20rpx;
+  padding: 20rpx 10rpx; gap: 10rpx; min-height: 260rpx;
+}
+.egg-slot-empty  { background: #f4ede3; border-style: dashed; opacity: 0.7; }
+.egg-type-emoji  { font-size: 56rpx; }
+.egg-type-label  { font-size: 20rpx; color: #54402e; font-weight: 700; text-align: center; }
+.empty-slot-icon { font-size: 48rpx; }
+.empty-slot-text { font-size: 20rpx; color: #b0987c; }
+.hatch-bar-wrap  { width: 100%; height: 14rpx; background: #eddcc9; border-radius: 10rpx; overflow: hidden; }
+.hatch-bar-fill  { height: 100%; background: linear-gradient(90deg, #f5c35b, #da7757); border-radius: 10rpx; }
+.hatch-time      { font-size: 22rpx; color: #8a6e55; font-family: monospace; }
+.hatch-ready     { font-size: 20rpx; color: #94ba7e; font-weight: 800; text-align: center; }
+.claim-btn {
+  background: #da7757; color: #fff; font-size: 22rpx; font-weight: 800;
+  border: 3rpx solid #54402e; border-radius: 14rpx; padding: 10rpx 16rpx;
+}
+.buy-row { display: flex; gap: 12rpx; padding: 0 16rpx 20rpx; }
+.buy-card {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  background: #fdf9f4; border: 3rpx solid #eddcc9; border-radius: 20rpx;
+  padding: 20rpx 8rpx; gap: 8rpx;
+}
+.buy-emoji { font-size: 48rpx; }
+.buy-label { font-size: 20rpx; color: #54402e; font-weight: 700; }
+.buy-time  { font-size: 18rpx; color: #8a6e55; }
+.buy-btn {
+  background: #f5c35b; color: #54402e; font-size: 20rpx; font-weight: 800;
+  border: 3rpx solid #54402e; border-radius: 12rpx; padding: 10rpx 0; width: 100%; text-align: center;
+}
+.odds-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12rpx 24rpx; background: #fdf9f4;
+  border-top: 2rpx solid #eddcc9; border-bottom: 2rpx solid #eddcc9;
+}
+.odds-title  { font-size: 24rpx; font-weight: 800; color: #54402e; }
+.odds-toggle { font-size: 22rpx; color: #8a6e55; }
+.odds-panel  { padding: 16rpx 24rpx; background: #fff8ef; }
+.odds-row    { display: flex; justify-content: space-between; padding: 8rpx 0; border-bottom: 1rpx solid #eddcc9; }
+.odds-egg    { font-size: 22rpx; color: #54402e; font-weight: 700; }
+.odds-rates  { font-size: 20rpx; color: #8a6e55; }
+.result-overlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(84,64,46,0.75);
+  display: flex; align-items: center; justify-content: center; z-index: 999;
+}
+.result-card {
+  background: #fdf9f4; border: 4rpx solid #54402e; border-radius: 32rpx;
+  padding: 48rpx 40rpx; display: flex; flex-direction: column;
+  align-items: center; gap: 16rpx; width: 600rpx; box-shadow: 0 12rpx 0 #54402e;
+}
+.result-title  { font-size: 32rpx; font-weight: 900; color: #54402e; }
+.result-emoji  { font-size: 100rpx; }
+.result-name   { font-size: 40rpx; font-weight: 900; color: #54402e; }
+.result-rarity { font-size: 28rpx; font-weight: 800; }
+.rarity-N   { color: #8a8a8a; }
+.rarity-R   { color: #3c7ab8; }
+.rarity-SR  { color: #9c44c8; }
+.rarity-SSR { color: #c87820; }
+.result-stats { font-size: 22rpx; color: #8a6e55; }
+.result-close {
+  background: #da7757; color: #fff; font-size: 28rpx; font-weight: 800;
+  border: 3rpx solid #54402e; border-radius: 16rpx; padding: 16rpx 48rpx; margin-top: 8rpx;
+}

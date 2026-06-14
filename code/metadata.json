@@ -1,0 +1,6 @@
+{
+  "name": "弹珠冲啊! - Kawaii Pinball",
+  "description": "一款甜美复古现代风格的「弹珠冲啊!」休闲弹珠游戏。玩家配置投入弹珠并蓄力拉杆，松开把手以物理动能将弹珠推射入空，弹跳碰撞夺取随机翻倍奖励！拥有精致舒适的少女感视觉与纯净无分数的纯解压触觉交互。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

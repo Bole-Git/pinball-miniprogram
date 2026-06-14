@@ -1,0 +1,176 @@
+<view class="page-wrap">
+
+  <!-- ── Top stats bar ─────────────────────────────────────────── -->
+  <view class="stats-bar">
+    <view class="stat-pod">
+      <text class="stat-label">🔮 余球</text>
+      <text class="stat-value c-marbles">{{marbles}}</text>
+    </view>
+    <view class="stat-pod">
+      <text class="stat-label">🎟️ 点卡</text>
+      <text class="stat-value c-cards">{{scoreCards}}</text>
+    </view>
+    <view class="stat-pod">
+      <text class="stat-label">🎒 道具</text>
+      <text class="stat-value c-dark">罐{{backpack.can}} 皂{{backpack.soap}} 具{{backpack.toy}}</text>
+    </view>
+  </view>
+
+  <!-- ── Pet switcher scroll ───────────────────────────────────── -->
+  <scroll-view scroll-x class="pet-scroll">
+    <view class="pet-scroll-inner">
+      <view
+        wx:for="{{ownedPets}}"
+        wx:key="id"
+        class="pet-chip {{item.id === activePetId ? 'pet-chip-active' : ''}}"
+        catchtap="onSwitchPet"
+        data-id="{{item.id}}"
+      >
+        <text class="chip-emoji">{{item.emoji}}</text>
+        <text class="chip-name">{{item.name}}</text>
+        <text class="chip-rarity rarity-{{item.rarity}}">{{item.rarity}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- ── Inner tabs ────────────────────────────────────────────── -->
+  <view class="inner-tabs">
+    <view class="itab {{petTab === 'care' ? 'itab-active' : ''}}" catchtap="onTabCare">🏠 互动房间</view>
+    <view class="itab {{petTab === 'attributes' ? 'itab-active' : ''}}" catchtap="onTabAttributes">⚔️ 战斗属性</view>
+    <view class="itab {{petTab === 'combat' ? 'itab-active' : ''}}" catchtap="onTabCombat">🔥 热血对决</view>
+  </view>
+
+  <!-- ══════════════ TAB: CARE ════════════════════════════════════ -->
+  <block wx:if="{{petTab === 'care' && pet}}">
+    <view class="pet-stage">
+      <text class="pet-big-emoji">{{pet.emoji}}</text>
+      <view class="pet-name-row">
+        <block wx:if="{{!isRenaming}}">
+          <text class="pet-name">{{pet.name}}</text>
+          <text class="rename-btn" catchtap="onStartRename">✏️</text>
+        </block>
+        <block wx:else>
+          <input class="rename-input" value="{{tempName}}" bindinput="onNameInput" placeholder="输入新名字" />
+          <text class="rename-confirm" catchtap="onConfirmRename">✓</text>
+          <text class="rename-cancel"  catchtap="onCancelRename">✕</text>
+        </block>
+      </view>
+      <text class="pet-level">Lv.{{pet.level}}  XP {{pet.xp}} / {{pet.xpNeeded}}</text>
+      <view class="xp-bar-wrap">
+        <view class="xp-bar-fill" style="width: {{pet.xpNeeded > 0 ? pet.xp * 100 / pet.xpNeeded : 0}}%"></view>
+      </view>
+    </view>
+
+    <view class="stat-bars">
+      <view class="sbar-row">
+        <text class="sbar-label">🍖 饱食</text>
+        <view class="sbar-wrap"><view class="sbar-fill sbar-hunger" style="width: {{pet.hunger}}%"></view></view>
+        <text class="sbar-num">{{pet.hunger}}</text>
+      </view>
+      <view class="sbar-row">
+        <text class="sbar-label">🛁 清洁</text>
+        <view class="sbar-wrap"><view class="sbar-fill sbar-hygiene" style="width: {{pet.hygiene}}%"></view></view>
+        <text class="sbar-num">{{pet.hygiene}}</text>
+      </view>
+      <view class="sbar-row">
+        <text class="sbar-label">💕 亲密</text>
+        <view class="sbar-wrap"><view class="sbar-fill sbar-affection" style="width: {{pet.affection}}%"></view></view>
+        <text class="sbar-num">{{pet.affection}}</text>
+      </view>
+      <view class="sbar-row">
+        <text class="sbar-label">⚡ 精力</text>
+        <view class="sbar-wrap"><view class="sbar-fill sbar-stamina" style="width: {{pet.stamina}}%"></view></view>
+        <text class="sbar-num">{{pet.stamina}}</text>
+      </view>
+      <view class="sbar-row">
+        <text class="sbar-label">❤️ 健康</text>
+        <view class="sbar-wrap"><view class="sbar-fill sbar-health" style="width: {{pet.health}}%"></view></view>
+        <text class="sbar-num">{{pet.health}}</text>
+      </view>
+    </view>
+
+    <view class="action-grid">
+      <button class="act-btn" catchtap="onFeedPet">🥫 罐头<text class="act-stock">({{backpack.can}})</text></button>
+      <button class="act-btn" catchtap="onWashPet">🧼 香皂<text class="act-stock">({{backpack.soap}})</text></button>
+      <button class="act-btn" catchtap="onPlayWithPet">🧶 玩具<text class="act-stock">({{backpack.toy}})</text></button>
+      <button class="act-btn" catchtap="onUseEnergy">🧪 精力水<text class="act-stock">({{backpack.energy}})</text></button>
+      <button class="act-btn" catchtap="onUseMedicine">💊 理疗药<text class="act-stock">({{backpack.medicine}})</text></button>
+      <button class="act-btn act-sleep" catchtap="onSleepPet">💤 睡觉</button>
+    </view>
+  </block>
+
+  <!-- ══════════════ TAB: ATTRIBUTES ══════════════════════════════ -->
+  <block wx:if="{{petTab === 'attributes' && pet}}">
+    <view class="attr-panel">
+      <view class="cp-row">
+        <text class="cp-label">综合战力</text>
+        <text class="cp-value">⚡ {{pet.combatPower}}</text>
+      </view>
+
+      <view class="attr-row" wx:for="{{[
+        {key:'str', label:'💪 STR 力量', val: pet.str},
+        {key:'agi', label:'💨 AGI 敏捷', val: pet.agi},
+        {key:'int', label:'🧠 INT 智力', val: pet.int},
+        {key:'vit', label:'🧱 VIT 体力', val: pet.vit},
+        {key:'luk', label:'🍀 LUK 幸运', val: pet.luk}
+      ]}}" wx:key="key">
+        <text class="attr-label">{{item.label}}</text>
+        <view class="attr-bar-wrap">
+          <view class="attr-bar-fill" style="width: {{item.val > 100 ? 100 : item.val}}%"></view>
+        </view>
+        <text class="attr-num">{{item.val}}</text>
+        <button class="train-btn" catchtap="onTrain" data-attr="{{item.key}}">训练</button>
+      </view>
+
+      <view class="charm-row">
+        <text class="charm-label">✨ Charm 魅力：{{pet.charm}}</text>
+      </view>
+      <text class="train-hint">训练消耗：1 点卡 + 15 精力 → 属性 +2，XP +15</text>
+    </view>
+  </block>
+
+  <!-- ══════════════ TAB: COMBAT ═══════════════════════════════════ -->
+  <block wx:if="{{petTab === 'combat' && pet}}">
+    <view wx:if="{{!combatActive}}" class="opp-list">
+      <view class="opp-item" wx:for="{{opponents}}" wx:key="id">
+        <text class="opp-emoji">{{item.emoji}}</text>
+        <view class="opp-info">
+          <text class="opp-name">{{item.name}}</text>
+          <text class="opp-lv">Lv.{{item.level}}  战力:{{item.power}}</text>
+        </view>
+        <button class="battle-btn" catchtap="onStartBattle" data-id="{{item.id}}">对决</button>
+      </view>
+      <text class="battle-hint">对决消耗 20 精力（当前精力 {{pet.stamina}}）</text>
+    </view>
+
+    <view wx:if="{{combatActive}}" class="combat-panel">
+      <view class="combat-hp-row">
+        <view class="hp-side">
+          <text class="hp-name">{{pet.name}}</text>
+          <view class="hp-bar-wrap">
+            <view class="hp-bar-fill hp-player" style="width: {{combatHpMaxPlayer > 0 ? combatHpPlayer * 100 / combatHpMaxPlayer : 0}}%"></view>
+          </view>
+          <text class="hp-num">{{combatHpPlayer}}/{{combatHpMaxPlayer}}</text>
+        </view>
+        <text class="vs-text">⚔️</text>
+        <view class="hp-side">
+          <text class="hp-name">敌方</text>
+          <view class="hp-bar-wrap">
+            <view class="hp-bar-fill hp-enemy" style="width: {{combatHpMaxEnemy > 0 ? combatHpEnemy * 100 / combatHpMaxEnemy : 0}}%"></view>
+          </view>
+          <text class="hp-num">{{combatHpEnemy}}/{{combatHpMaxEnemy}}</text>
+        </view>
+      </view>
+
+      <scroll-view scroll-y class="battle-log">
+        <view wx:for="{{combatLogs}}" wx:key="index" class="log-line {{combatDone && index >= combatLogs.length - 2 ? 'log-result' : ''}}">{{item}}</view>
+      </scroll-view>
+    </view>
+  </block>
+
+  <!-- ── Log bar ───────────────────────────────────────────────── -->
+  <view class="log-bar">
+    <text class="log-latest">{{petLogs[0]}}</text>
+  </view>
+
+</view>

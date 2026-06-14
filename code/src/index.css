@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Press+Start+2P&family=Grandstander:wght@400;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Fredoka", "Be Vietnam Pro", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display-lg: "Grandstander", "Plus Jakarta Sans", "Inter", sans-serif;
+  --font-headline-score: "Press Start 2P", monospace;
+  --font-label-caps: "Fredoka", sans-serif;
+}
+
+@layer utilities {
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+  .animate-float { animation: float 3s ease-in-out infinite; }
+  
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .shimmer-effect {
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  .bubble-text {
+    text-shadow: 
+      3px 3px 0px #6a364a,
+      0px 0px 10px rgba(255, 183, 206, 0.4);
+    -webkit-text-stroke: 0.5px rgba(255,255,255,0.5);
+  }
+
+  .pinball-surface {
+    background: radial-gradient(circle at top, #f8f9ff 0%, #cadbf5 100%);
+  }
+
+  .tactile-press {
+    transition: transform 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.1s ease;
+  }
+  .tactile-press:active {
+    transform: translateY(3px) scale(0.97);
+  }
+
+  .slot-glow {
+    box-shadow: 0 0 15px currentColor;
+  }
+
+  .bounce-spring {
+    transition: transform 0.15s cubic-bezier(0.25, 0.8, 0.25, 1.4);
+  }
+
+  .arcade-grid-bg {
+    background-color: #f5ebe1;
+    background-image: 
+      linear-gradient(90deg, rgba(84, 64, 46, 0.03) 1px, transparent 1px),
+      linear-gradient(rgba(84, 64, 46, 0.03) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .scanlines {
+    background: linear-gradient(
+      rgba(255, 255, 255, 0.05) 50%, 
+      rgba(84, 64, 46, 0.08) 50%
+    );
+    background-size: 100% 6px;
+    pointer-events: none;
+  }
+
+  .pixel-shadow {
+    box-shadow: 5px 5px 0px 0px #54402e;
+  }
+
+  .active-pixel-shadow:active {
+    box-shadow: 0px 0px 0px 0px #54402e;
+    transform: translate(5px, 5px);
+  }
+
+  .cozy-dialogue-shadow {
+    box-shadow: 3px 3px 0px 0px #8a6e55;
+  }
+
+  .neon-glow-pink {
+    box-shadow: 0 0 10px #e19d9d, 0 0 20px #e19d9d, inset 0 0 5px #e19d9d;
+  }
+
+  .neon-glow-cyan {
+    box-shadow: 0 0 10px #b2dfee, 0 0 20px #b2dfee, inset 0 0 5px #b2dfee;
+  }
+
+  .neon-glow-yellow {
+    box-shadow: 0 0 10px #ffe196, 0 0 20px #ffe196, inset 0 0 4px #ffe196;
+  }
+
+  @keyframes wave-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px) rotate(1deg); }
+  }
+  .animate-wave-bounce {
+    animation: wave-bounce 2s ease-in-out infinite;
+  }
+}

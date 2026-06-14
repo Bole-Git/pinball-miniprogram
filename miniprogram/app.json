@@ -1,0 +1,48 @@
+{
+  "pages": [
+    "pages/pinball/pinball",
+    "pages/pet/pet",
+    "pages/gacha/gacha",
+    "pages/wardrobe/wardrobe"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#1a0a2e",
+    "navigationBarTitleText": "Cozy Play Parlor",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#1a0a2e"
+  },
+  "tabBar": {
+    "color": "#888",
+    "selectedColor": "#ff4d80",
+    "backgroundColor": "#1a0a2e",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/pinball/pinball",
+        "text": "弹珠台",
+        "iconPath": "images/tab-pinball.png",
+        "selectedIconPath": "images/tab-pinball-active.png"
+      },
+      {
+        "pagePath": "pages/pet/pet",
+        "text": "宠物",
+        "iconPath": "images/tab-pet.png",
+        "selectedIconPath": "images/tab-pet-active.png"
+      },
+      {
+        "pagePath": "pages/gacha/gacha",
+        "text": "扭蛋",
+        "iconPath": "images/tab-gacha.png",
+        "selectedIconPath": "images/tab-gacha-active.png"
+      },
+      {
+        "pagePath": "pages/wardrobe/wardrobe",
+        "text": "衣橱",
+        "iconPath": "images/tab-wardrobe.png",
+        "selectedIconPath": "images/tab-wardrobe-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}
